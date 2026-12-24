@@ -165,7 +165,6 @@
         .search-wrap {
             position: relative;
             width: 100%;
-            margin-bottom: 14px;
         }
 
         .search-input {
@@ -241,46 +240,6 @@
             height: 14px;
             fill: currentColor;
             pointer-events: none;
-        }
-
-        .filter-pills {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding-bottom: 2px;
-        }
-
-        .filter-pills::-webkit-scrollbar {
-            display: none;
-        }
-
-        .pill-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-sub);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            padding: 9px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.12s;
-        }
-
-        .pill-btn:active {
-            transform: scale(0.95);
-        }
-
-        .pill-btn.active {
-            background: #fff;
-            border-color: #fff;
-            color: #080808;
         }
 
         .cards-list {
@@ -592,7 +551,6 @@
         }
 
         .tab-btn:focus-visible,
-        .pill-btn:focus-visible,
         .circle-btn:focus-visible,
         .btn-download:focus-visible,
         .btn-activate:focus-visible,
@@ -618,7 +576,7 @@
         }
 
         @media (forced-colors: active) {
-            .app-row, .app-card, .tab-btn, .pill-btn, .search-input, .search-clear, .count-pill {
+            .app-row, .app-card, .tab-btn, .search-input, .search-clear, .count-pill {
                 border: 1px solid CanvasText;
             }
         }
@@ -651,14 +609,6 @@
             <button type="button" class="search-clear hidden" id="searchClear" aria-label="Очистить поиск">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
             </button>
-        </div>
-
-        <div class="filter-pills" role="group" aria-label="Категории">
-            <button type="button" class="pill-btn active" data-filter="all" aria-pressed="true">Все</button>
-            <button type="button" class="pill-btn" data-filter="bank" aria-pressed="false">Банки</button>
-            <button type="button" class="pill-btn" data-filter="shop" aria-pressed="false">Магазины</button>
-            <button type="button" class="pill-btn" data-filter="social" aria-pressed="false">Соцсети</button>
-            <button type="button" class="pill-btn" data-filter="other" aria-pressed="false">Прочее</button>
         </div>
     </header>
 
@@ -875,7 +825,7 @@
         const headerSub = document.getElementById('headerSub');
         const visibleCounter = document.getElementById('visibleCounter');
         const srAnnounce = document.getElementById('srAnnounce');
-        const filterControls = document.querySelectorAll('[data-filter]');
+        const tabs = document.querySelectorAll('.tab-btn');
 
         const searchIndex = new WeakMap();
         const frag = document.createDocumentFragment();
@@ -948,10 +898,10 @@
         function setActiveFilter(filter) {
             currentFilter = filter;
             headerSub.textContent = CATEGORY_NAMES[filter] || 'Все приложения';
-            filterControls.forEach(btn => {
-                const isActive = btn.dataset.filter === filter;
-                btn.classList.toggle('active', isActive);
-                btn.setAttribute('aria-pressed', String(isActive));
+            tabs.forEach(t => {
+                const isActive = t.dataset.filter === filter;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-pressed', String(isActive));
             });
         }
 
@@ -979,9 +929,9 @@
                 : `Найдено приложений: ${visibleCount}`;
         }
 
-        filterControls.forEach(btn => {
-            btn.addEventListener('click', () => {
-                setActiveFilter(btn.dataset.filter);
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                setActiveFilter(tab.dataset.filter);
                 filterApps();
             });
         });
