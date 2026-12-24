@@ -107,38 +107,6 @@
             letter-spacing: -0.01em;
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .circle-btn {
-            position: relative;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #fff;
-            color: #080808;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s;
-            flex-shrink: 0;
-        }
-
-        .circle-btn:active {
-            transform: scale(0.92);
-        }
-
-        .circle-btn svg {
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
-        }
-
         .count-pill {
             height: 44px;
             min-width: 44px;
@@ -153,6 +121,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .count-dot {
@@ -551,7 +520,6 @@
         }
 
         .tab-btn:focus-visible,
-        .circle-btn:focus-visible,
         .btn-download:focus-visible,
         .btn-activate:focus-visible,
         .btn-reset:focus-visible,
@@ -592,14 +560,9 @@
                 <h1>Каталог</h1>
                 <div class="header-sub" id="headerSub">Все приложения</div>
             </div>
-            <div class="header-actions">
-                <div class="count-pill" aria-hidden="true">
-                    <span class="count-dot"></span>
-                    <span id="visibleCounter">106</span>
-                </div>
-                <button type="button" class="circle-btn" id="focusSearchBtn" aria-label="Перейти к поиску">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
-                </button>
+            <div class="count-pill" aria-hidden="true">
+                <span class="count-dot"></span>
+                <span id="visibleCounter">106</span>
             </div>
         </div>
 
@@ -821,7 +784,6 @@
         const resetBtn = document.getElementById('resetBtn');
         const searchInput = document.getElementById('searchInput');
         const searchClear = document.getElementById('searchClear');
-        const focusSearchBtn = document.getElementById('focusSearchBtn');
         const headerSub = document.getElementById('headerSub');
         const visibleCounter = document.getElementById('visibleCounter');
         const srAnnounce = document.getElementById('srAnnounce');
@@ -934,11 +896,6 @@
                 setActiveFilter(tab.dataset.filter);
                 filterApps();
             });
-        });
-
-        focusSearchBtn.addEventListener('click', () => {
-            searchInput.focus();
-            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
 
         let searchRaf = 0;
